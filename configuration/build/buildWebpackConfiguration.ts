@@ -4,9 +4,10 @@ import { buildWebpackLoaders } from "./buildWebpackLoaders";
 import { buildWebpackPlugins } from "./buildWebpackPlugins";
 import { buildWebpackResolvers } from "./buildWebpackResolvers";
 import path from "path";
+import { buildWebpackDevelopmentServer } from "./buildWebpackDevelopmentServer";
 
 export function buildWebpackConfiguration(options: BuildOptions): webpack.Configuration {
-  const { mode, paths } = options;
+  const { mode, paths, isDevelopment } = options;
 
   return {
     mode: mode,
@@ -21,5 +22,7 @@ export function buildWebpackConfiguration(options: BuildOptions): webpack.Config
       rules: buildWebpackLoaders(),
     },
     resolve: buildWebpackResolvers(),
+    devtool: isDevelopment ? "inline-source-map" : undefined,
+    devServer: isDevelopment ? buildWebpackDevelopmentServer(options) : undefined,
   };
 }

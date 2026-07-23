@@ -1,13 +1,19 @@
-export type BuildMode = "development" | "production"
+export type BuildMode = "development" | "production";
 
 export interface BuildPaths {
-    entry: string;
-    build: string;
-    html: string;
+  entry: string;
+  build: string;
+  html: string;
+}
+
+export interface BuildEnvironmentVariables {
+  mode: BuildMode;
+  port: number;
 }
 
 export interface BuildOptions {
-    mode: BuildMode;
-    paths: BuildPaths;
-    isDevelopment: boolean;
+  mode: BuildMode;
+  paths: BuildPaths;
+  port: number;
+  isDevelopment: boolean;
 }
