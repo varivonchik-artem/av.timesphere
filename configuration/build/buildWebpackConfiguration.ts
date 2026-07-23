@@ -3,7 +3,6 @@ import { BuildOptions } from "./types/webpackConfigurationTypes";
 import { buildWebpackLoaders } from "./buildWebpackLoaders";
 import { buildWebpackPlugins } from "./buildWebpackPlugins";
 import { buildWebpackResolvers } from "./buildWebpackResolvers";
-import path from "path";
 import { buildWebpackDevelopmentServer } from "./buildWebpackDevelopmentServer";
 
 export function buildWebpackConfiguration(options: BuildOptions): webpack.Configuration {
